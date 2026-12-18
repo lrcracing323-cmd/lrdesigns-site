@@ -390,10 +390,15 @@ const chk=()=>{const a=$('g1').value.trim(),b=$('g2').value.trim(),m=$('gm'),e=$
   if(ORDER_URL){$('subo').hidden=false;$('copyo').hidden=true;$('copyhelp').hidden=true;$('subo').setAttribute('aria-disabled',String(!sok));
     $('subo').href=sok?ORDER_URL+'?'+new URLSearchParams({mod:it.t,price:'$'+it.$,email:e,discord:d,guid:a,payname:pn}):'#'}
   return ok};
-const setPay=id=>{cur=id;const it=paid[id];$('cot').textContent=it.t;$('coamt').textContent='$'+it.$;$('coimg').src=it.img;$('coimg').alt=it.t;
+const setPay=id=>{cur=id;loadGuid();const it=paid[id];$('cot').textContent=it.t;$('coamt').textContent='$'+it.$;$('coimg').src=it.img;$('coimg').alt=it.t;
   $('ppb').href='https://www.paypal.com/paypalme/Kurtchenk/'+it.$+'USD';document.querySelectorAll('.zamt').forEach(e=>e.textContent='$'+it.$);$('conote').textContent=it.note;
   const bk=document.querySelector('#pay .wrap > a');if(bk)bk.href=it.back;chk()};
 ['em','dc','g1','g2','pn'].forEach(i=>$(i).addEventListener('input',chk));
+const GK='lrd-guid';
+const loadGuid=()=>{try{const g=localStorage.getItem(GK);if(g&&!$('g1').value&&!$('g2').value){$('g1').value=g;$('g2').value=g}}catch(e){}};
+$('subo').addEventListener('click',()=>{if($('subo').getAttribute('aria-disabled')==='true')return;
+  try{localStorage.setItem(GK,$('g1').value.trim())}catch(e){}
+  setTimeout(()=>{['em','dc','pn'].forEach(i=>$(i).value='');chk();$('gm').textContent='Order sent! Your GUID is saved for next time.';$('gm').className='gm ok'},300)});
 ['g1','g2'].forEach(i=>$(i).addEventListener('input',()=>{const el=$(i),p=el.selectionStart,u=el.value.toUpperCase().replace(/\s/g,'');if(u!==el.value){el.value=u;try{el.setSelectionRange(p,p)}catch(e){}chk()}}));
 $('copyo').addEventListener('click',async()=>{if(!chk())return;const it=paid[cur];const t=`LR Designs order\nMod: ${it.t}\nPrice: $${it.$}\nGUID: ${$('g1').value.trim()}\nEmail: ${$('em').value.trim()||'-'}\nDiscord: ${$('dc').value.trim()||'-'}\nPaid with (PayPal or Zelle name): ${$('pn').value.trim()}`;
   const b=$('copyo'),o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied, now send it to me'}catch(e){b.textContent='Copy failed, write it out instead'}setTimeout(()=>b.textContent=o,2500)});
