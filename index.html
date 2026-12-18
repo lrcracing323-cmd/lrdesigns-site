@@ -425,7 +425,7 @@ const setPay=id=>{cur=id;loadGuid();const it=paid[id];$('cot').textContent=it.t;
   const bk=document.querySelector('#pay .wrap > a');if(bk)bk.href=it.back;chk()};
 ['em','dc','g1','g2','pn'].forEach(i=>$(i).addEventListener('input',chk));
 $('pcb').addEventListener('click',applyCode);$('pc').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();applyCode()}});
-const SK='lrd-checkout',FIELDS=['em','dc','g1','g2','pn'];
+const SK='lrd-checkout',FIELDS=['em','dc','g1','g2','pn','pc'];
 const saveInfo=()=>{try{const o={};FIELDS.forEach(i=>o[i]=$(i).value);localStorage.setItem(SK,JSON.stringify(o))}catch(e){}};
 const loadGuid=()=>{try{const o=JSON.parse(localStorage.getItem(SK)||'null');
   if(o)FIELDS.forEach(i=>{if(!$(i).value&&typeof o[i]==='string')$(i).value=o[i]});
