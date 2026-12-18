@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LR Designs | Kart Racing Pro Mods: Karts, Tracks, Bodywork &amp; Tire Smoke</title>
+<meta name="description" content="LR Designs makes mods for Kart Racing Pro: free karts (Tillotson T4, 206 Cadet, 206 Senior, TKT 100, TKT 125, Outlaw, Formula KFX), Kynetic Speedway dirt and asphalt tracks, cadet bodywork, and a tire smoke and dust plugin.">
+<meta name="keywords" content="Kart Racing Pro mods, KRP mods, LR Designs, LRD, KRP karts, KRP tracks, KRP bodywork, tire smoke plugin">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LR Designs">
+<meta property="og:title" content="LR Designs | Kart Racing Pro Mods">
+<meta property="og:description" content="Free karts, tracks and bodywork for Kart Racing Pro, plus a tire smoke and dust plugin.">
+<meta property="og:image" content="img/hero-1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Saira:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f4fb,#0f0e33);--panel:light-dark(#ffffff,#17164a);--ink:light-dark(#121130,#eef1ff);--mute:light-dark(#4f5372,#aab0d6);--line:light-dark(#d9dcef,#2c2a6b);--red:#2b1fd6;--yel:#16c6e6;--tar:#0c0b2e;--deep:#07061f;--grass:#2f7d3a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Saira,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Saira Condensed",Saira,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,5vw,48px);font-weight:800}
+a{color:inherit}.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.kerb{height:12px;background:repeating-linear-gradient(90deg,var(--red) 0 36px,var(--yel) 36px 72px)}
+.btn{font:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid transparent}
+.btn.y{background:var(--yel);color:#07061f;box-shadow:0 0 0 0 #16c6e6;transition:box-shadow .2s}.btn.y:hover{box-shadow:0 0 18px #16c6e6aa}.btn.o{border-color:currentColor}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+[data-v]:not(.on){display:none}
+[hidden]{display:none!important}
+.cat,#other{min-height:58vh}
+nav a[aria-current]{color:#fff;background:#2b1fd6}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--tar);color:#fff}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;padding:6px 0}
+.logo img{height:46px;width:auto;display:block}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav a{text-decoration:none;padding:10px 12px;border-radius:6px;font-weight:500;color:#cfd4f5}
+nav a:hover{color:#fff;background:#221f6b}
+</style>
+<header><div class="wrap">
+  <a class="logo" href="#top"><img src="logo.png" alt="LR Designs" width="460" height="197"></a>
+  <nav><a href="#kart">Kart mods</a><a href="#track">Track mods</a><a href="#bodyworks">Bodywork</a><a href="#other">Other mods</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<style>
+.hero{background:radial-gradient(ellipse at 15% 20%,#2b1fd6 0,transparent 55%),radial-gradient(ellipse at 90% 90%,#0e7fae 0,transparent 50%),var(--deep);color:#fff}
+.hero .mark{width:min(100%,420px);height:auto;display:block;margin:0 0 18px -10px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center;padding-block:56px 48px}
+.hero h1{font-size:clamp(40px,6.4vw,72px);font-weight:800}
+.hero p{color:#c9cff2;font-size:18px;max-width:34em;margin:18px 0 26px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.show{position:relative;aspect-ratio:16/10;border-radius:14px 14px 0 0;overflow:hidden;background:#000}
+.show img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s}
+.show img.on{opacity:1}
+.dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:4px}
+.dots button{width:28px;height:28px;border:0;background:none;cursor:pointer;padding:0;display:grid;place-items:center}
+.dots button::after{content:"";width:10px;height:10px;border-radius:50%;background:#ffffff80}
+.dots button[aria-current]::after{background:#16c6e6}
+.promo{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:linear-gradient(110deg,#2b1fd6,#5a1fd6 60%,#0e9fd0);border-radius:0 0 14px 14px;padding:16px 20px}
+.promo b{display:block;font:800 26px/1.1 "Saira Condensed",sans-serif}
+.promo span{font-size:17px;color:#16c6e6;font-weight:600}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+.tags span{background:#1d1a5c;border:1px solid #3a35a8;border-radius:99px;padding:4px 12px;font-size:14px;color:#dfe4ff}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="hero" data-v="home" id="top"><div class="wrap">
+  <div>
+    <img class="mark" src="logo.png" alt="LR Designs" width="460" height="197">
+    <h1>Bringing Kart Racing Pro to life</h1>
+    <p>Karts, tracks, bodywork and effects for Kart Racing Pro.</p>
+    <div class="row"><a class="btn y" href="#kart">Browse the mods</a><a class="btn o" href="#track">See the tracks</a></div>
+    <div class="tags"><span>Kart Racing Pro</span><span>Multiplayer ready</span><span>Karts &amp; tracks</span></div>
+  </div>
+  <div class="right">
+    <div class="show" id="show" aria-label="LR Designs karts in action">
+      <img class="on" src="img/hero-1.jpg" alt="Red and white kart cornering" width="1200" height="750">
+      <img src="img/hero-2.jpg" alt="Blue kart on a kerb" width="1200" height="750" loading="lazy">
+      <img src="img/hero-3.jpg" alt="Red DAP kart on a kerb" width="1200" height="750" loading="lazy">
+      <img src="img/hero-4.jpg" alt="Blue and white kart at speed" width="1200" height="750" loading="lazy">
+      <img src="img/hero-5.jpg" alt="Teal and red kart cornering" width="1200" height="750" loading="lazy">
+      <div class="dots" id="dots"></div>
+    </div>
+    <div class="promo">
+      <div><b>LRD Senior Pack 2026</b><span>Only $10</span></div>
+      <a class="btn y" id="pack" href="#contact" aria-disabled="true">Coming soon</a>
+    </div>
+  </div>
+</div></section>
+<div class="kerb" data-v="home"></div>
+
+<style>
+#joindc{padding:40px 0 0}
+.dcb{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;border-radius:16px;padding:32px 28px;background:linear-gradient(110deg,#2b1fd6,#5a1fd6 55%,#0e9fd0);color:#fff}
+.dcb p{margin:8px 0 0;color:#e3e6ff;max-width:36em}
+.dcb .btn{background:#fff;color:#2b1fd6;font-weight:700;min-height:52px;padding:0 28px;font-size:17px}
+</style>
+<section id="joindc" data-v="home"><div class="wrap">
+  <div class="dcb">
+    <div><h2>Join the Discord</h2><p>Get updates on new LR Designs mods, ask questions, report bugs and hang out with other Kart Racing Pro drivers.</p></div>
+    <a class="btn" href="https://discord.gg/uKtUN7AWyN" target="_blank" rel="noopener">Join the Discord</a>
+  </div>
+</div></section>
+
+<style>
+#cats{padding:48px 0 72px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin-top:28px}
+.tiles a{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;min-height:130px;padding:20px;border-radius:12px;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-top:6px solid var(--yel);transition:transform .15s}
+.tiles a:nth-child(even){border-top-color:var(--red)}
+.tiles a:hover{transform:translateY(-3px)}
+.tiles b{font:800 28px "Saira Condensed",sans-serif}
+.tiles span{color:var(--mute);font-size:15px}
+</style>
+<section id="cats" data-v="home"><div class="wrap">
+  <h2>Pick a category</h2>
+  <div class="tiles">
+    <a href="#kart"><b>Kart mods</b><span>8 karts, all free</span></a>
+    <a href="#track"><b>Track mods</b><span>Kynetic Speedway, dirt and asphalt</span></a>
+    <a href="#bodyworks"><b>Bodywork</b><span>Free cadet bodywork</span></a>
+    <a href="#other"><b>Other mods</b><span>Tire Smoke &amp; Dust plugin, $10</span></a>
+  </div>
+</div></section>
+
+
+<style>
+.cat{padding:64px 0}.cat+.cat{padding-top:0}
+.soon{margin-top:28px;border:2px dashed var(--line);border-radius:12px;padding:36px 24px;text-align:center;color:var(--mute)}
+.soon b{display:block;font:800 28px "Saira Condensed",sans-serif;color:var(--ink);margin-bottom:6px}
+.lead{color:var(--mute);max-width:40em;margin:12px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:20px;margin-top:32px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.card svg{display:block;width:100%;height:auto;background:var(--tar)}
+.ph{position:relative;aspect-ratio:320/170;background:var(--tar)}
+.ph .sl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;height:100%;scrollbar-width:none}
+.ph .sl::-webkit-scrollbar{display:none}
+.ph img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start;display:block}
+.ph button{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;border-radius:50%;background:#07061fcc;color:#fff;font-size:20px;cursor:pointer}
+.ph .pv{left:8px}.ph .nx{right:8px}
+.ph .ct{position:absolute;right:10px;bottom:8px;background:#07061fcc;color:#fff;font-size:13px;padding:2px 8px;border-radius:99px}
+.card .b{padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:26px;font-weight:800}
+.card .k{font-size:14px;color:var(--mute)}
+.card p{margin:0;color:var(--mute)}
+.card .f{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
+.price{font:800 28px "Saira Condensed",sans-serif}
+.note{font-size:13px;color:var(--mute);margin-top:16px}
+</style>
+<section class="cat" data-v="kart" id="kart"><div class="wrap">
+  <h2>Kart mods</h2>
+  <p class="lead">Eight karts for Kart Racing Pro, from cadet classes up to senior and outlaw.</p>
+  <div class="grid" id="g-kart"></div>
+  <p class="note">All karts are free to download from Mediafire.</p>
+</div></section>
+
+
+
+<section class="cat" data-v="track" id="track"><div class="wrap">
+  <h2>Track mods</h2>
+  <p class="lead">Custom circuits for Kart Racing Pro.</p>
+  <div class="grid" id="g-track"></div>
+</div></section>
+
+
+<section class="cat" data-v="bodyworks" id="bodyworks"><div class="wrap">
+  <h2>Bodywork</h2>
+  <p class="lead">Kart bodywork for Kart Racing Pro, free and paid.</p>
+  <div class="grid" id="g-bodyworks"></div>
+  <p class="note">More bodywork, including paid sets, is on the way.</p>
+</div></section>
+
+<style>
+#other{padding:0 0 64px}
+</style>
+<section data-v="other" id="other"><div class="wrap">
+  <h2>Other mods</h2>
+  <p class="lead">Plugins and extras that add to every session.</p>
+  <div class="grid" id="g-other"></div>
+</div></section>
+<div class="kerb" data-v="other"></div>
+
+<style>
+#smoke{background:var(--deep);color:#fff;padding:64px 0}
+#smoke .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+#smoke .lead{color:#c3c9ee}
+.surf{display:grid;gap:12px;margin-top:8px}
+.surf div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:14px;align-items:center}
+.surf b{font-weight:600}
+.surf span{display:block;height:34px;border-radius:6px;padding:0 12px;font-size:14px;line-height:34px;color:#111;font-weight:600;white-space:nowrap;overflow:hidden}
+.feats{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px}
+.feats li{padding-left:26px;position:relative}
+.feats li::before{content:"";position:absolute;left:0;top:.5em;width:12px;height:12px;background:var(--yel);border-radius:2px}
+.key{display:inline-block;background:#fff;color:#111;border-radius:5px;padding:0 8px;font-weight:600;box-shadow:0 3px 0 #6f74b8}
+@media(max-width:860px){#smoke .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section data-v="other" id="smoke"><div class="wrap">
+  <div>
+    <h2>Tire smoke &amp; dust</h2>
+    <p class="lead">The plugin reads the surface under every wheel and picks the right effect, so a slide on asphalt and a trip through the grass look nothing alike.</p>
+    <ul class="feats">
+      <li>Works for every kart on track in multiplayer, not just yours</li>
+      <li>Effects switch off automatically when it rains</li>
+      <li>Tune it in-game: press <span class="key">Shift</span> + <span class="key">S</span> to open the settings panel</li>
+      <li>Drop-in plugin, no track edits needed</li>
+      <li>To install, read the README</li>
+    </ul>
+  </div>
+  <div>
+    <h3 style="font-size:24px;margin-bottom:14px">What each surface does</h3>
+    <div class="surf" id="surf"></div>
+  </div>
+</div></section>
+<div class="kerb" data-v="other"></div>
+
+
+
+
+<style>
+#pay{padding:56px 0 72px;min-height:58vh}
+.co{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:28px;align-items:start}
+.co img{width:100%;height:auto;border-radius:12px;display:block}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.box h3{font-size:32px;font-weight:800}
+.box .amt{font:800 44px "Saira Condensed",sans-serif;color:var(--yel)}
+.pp{background:#ffc439;color:#0b1f5c;font-weight:700;min-height:52px;font-size:17px}
+.pp:hover{background:#f2b52e}
+.ze{background:#6d1ed4;color:#fff;font-weight:700;min-height:52px;font-size:17px}
+.ze:hover{background:#5a17b3}
+.zm{position:fixed;inset:0;z-index:20;background:#07061fcc;display:none;place-items:center;padding:16px}
+.zm.open{display:grid}
+.zc{background:#fff;color:#111;border-radius:16px;padding:24px;max-width:360px;width:100%;text-align:center;display:flex;flex-direction:column;gap:12px}
+.zc img{width:220px;height:220px;margin:0 auto;image-rendering:pixelated}
+.zc h3{font-size:28px;color:#6d1ed4}
+.zc p{margin:0;color:#444;font-size:15px}
+.zc .btn{min-height:46px}
+.zc .x{background:#eee;color:#111}
+.after{background:var(--bg);border-radius:10px;padding:14px 16px;color:var(--mute);font-size:15px}
+.after b{color:var(--ink)}
+.after input{font:inherit;font-size:16px;min-height:46px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+#subo[aria-disabled=true]{opacity:.45;pointer-events:none}
+.box label{font-weight:600;font-size:15px;margin-bottom:-8px}
+.box input{font:inherit;font-size:16px;min-height:46px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:ui-monospace,Menlo,monospace}
+.box input:focus-visible{outline:3px solid var(--yel);outline-offset:1px}
+.gm{margin:0;font-size:14px;color:var(--mute)}.gm.ok{color:#2fbf71}.gm.bad{color:#ff6b6b}
+.pp[aria-disabled=true],.ze:disabled,#copyo:disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
+@media(max-width:760px){.co{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="pay" data-v="pay"><div class="wrap">
+  <a href="#other" style="color:var(--mute)">&#8249; Back to Other mods</a>
+  <h2 style="margin-top:12px">Checkout</h2>
+  <div class="co">
+    <img id="coimg" src="img/smoke-1.jpg" alt="" width="1020" height="542">
+    <div class="box">
+      <h3 id="cot">Tire Smoke &amp; Dust</h3>
+      <span class="amt" id="coamt">$10</span>
+      <label for="em">Enter email</label>
+      <input id="em" type="email" autocomplete="email" placeholder="you@example.com">
+      <label for="dc">Enter Discord</label>
+      <input id="dc" autocomplete="off" spellcheck="false" placeholder="Your Discord username">
+      <label for="g1">Enter GUID</label>
+      <input id="g1" autocomplete="off" spellcheck="false" inputmode="text" pattern="[0-9A-Fa-f]+" placeholder="e.g. FF011000016B94858E" aria-describedby="ghelp">
+      <small id="ghelp" style="color:var(--mute);margin-top:-8px">Find it in Kart Racing Pro: go to Profiles and click the + button next to the long number starting with FF.</small>
+      <small style="color:#ffb44a;font-weight:600;margin-top:-6px">The files you get will only work for this GUID. Check it carefully.</small>
+      <label for="g2">Confirm your GUID</label>
+      <input id="g2" autocomplete="off" spellcheck="false" placeholder="Type it again">
+      <p class="gm" id="gm" aria-live="polite">Fill in your email or Discord, then your GUID twice, to unlock payment.</p>
+      <a class="btn pp" id="ppb" href="#" target="_blank" rel="noopener" aria-disabled="true">Pay with PayPal</a>
+      <button class="btn ze" type="button" id="zbtn" disabled>Pay with Zelle</button>
+      <div class="after"><b>After paying:</b> enter the name you paid with, then press Submit order. You'll get your GUID-locked download once the payment is confirmed.
+        <label for="pn" style="display:block;margin:12px 0 6px;color:var(--ink);font-weight:600">PayPal or Zelle name</label>
+        <input id="pn" autocomplete="name" placeholder="Name on your payment" style="width:100%">
+        <a class="btn" id="subo" href="#" target="_blank" rel="noopener" aria-disabled="true" style="margin-top:10px;width:100%;background:var(--yel);color:#07061f" hidden>Submit order</a>
+        <button class="btn" type="button" id="copyo" disabled style="margin-top:10px;width:100%;background:var(--yel);color:#07061f">Copy order details</button>
+        <p id="copyhelp" style="margin:8px 0 0;font-size:14px">Then send them to <b>lukreeeeee</b> on Discord or <b>lrcracing323@gmail.com</b>.</p></div>
+      <small style="color:var(--mute)" id="conote">To install, read the README included in the download.</small>
+    </div>
+  </div>
+</div></section>
+<div class="zm" id="zm" role="dialog" aria-modal="true" aria-labelledby="zt">
+  <div class="zc">
+    <h3 id="zt">Pay <span class="zamt">$10</span> with Zelle</h3>
+    <img src="img/zelle-qr.png" alt="Zelle QR code for LUKA" width="220" height="220">
+    <p>Scan with your bank app's Zelle and send <b class="zamt">$10</b> to <b>LUKA</b>. On your phone, tap below to open Zelle.</p>
+    <a class="btn ze" href="https://enroll.zellepay.com/qr-codes?data=eyJuYW1lIjoiTFVLQSIsInRva2VuIjoiNDE1NzA2MzE0MSJ9" target="_blank" rel="noopener">Open in Zelle</a>
+    <button class="btn x" type="button" id="zx">Close</button>
+  </div>
+</div>
+
+<style>
+#contact{background:linear-gradient(110deg,#2b1fd6,#5a1fd6 55%,#0e9fd0);color:#fff;padding:56px 0}
+#contact .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+#contact p{margin:10px 0 0;color:#e3e6ff;max-width:36em}
+#contact .btn{background:#fff;color:#111}
+.ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;width:100%;margin-top:28px}
+.way{background:#0c0b2ecc;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.way small{color:#aab0d6;font-size:14px}
+.way b{font-size:18px;overflow-wrap:anywhere}
+.way .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.way .btn{min-height:44px;padding:0 16px;font-size:15px}
+.way .btn.g{background:transparent;color:#fff;border-color:#fff}
+footer{background:var(--deep);color:#aab0d6;font-size:14px;padding:24px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+<section data-v="contact" id="contact"><div class="wrap">
+  <div><h2>Questions or a bug report?</h2><p>Get in touch about compatibility, custom work, or anything that isn't behaving on your setup.</p></div>
+  <div class="ways">
+    <div class="way"><small>Community</small><b>LR Designs Discord</b><div class="row"><a class="btn" href="https://discord.gg/uKtUN7AWyN" target="_blank" rel="noopener">Join the server</a></div></div>
+    <div class="way"><small>Discord</small><b>lukreeeeee</b><div class="row"><button class="btn g" type="button" data-copy="lukreeeeee">Copy username</button></div></div>
+    <div class="way"><small>Email</small><b>lrcracing323@gmail.com</b><div class="row"><a class="btn" href="mailto:lrcracing323@gmail.com">Send email</a><button class="btn g" type="button" data-copy="lrcracing323@gmail.com">Copy</button></div></div>
+  </div>
+</div></section>
+
+<style>
+#faq{padding:56px 0 64px}
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer;font-weight:600;font-size:18px;padding:12px 0;min-height:44px;list-style-position:outside}
+details p{margin:0 0 14px;color:var(--mute);max-width:46em}
+</style>
+<section data-v="contact" id="faq"><div class="wrap">
+  <h2 style="margin-bottom:18px">FAQ</h2>
+  <div id="qa"></div>
+</div></section>
+<div class="kerb"></div>
+<footer><div class="wrap"><span>LR Designs. Unofficial mods for Kart Racing Pro.</span><span>Kart Racing Pro is a product of PiBoSo. Not affiliated.</span></div></footer>
+
+<script>
+{
+const art={
+kart:`<svg viewBox="0 0 320 170" aria-hidden="true"><defs><linearGradient id="kg" x1="0" x2="1"><stop offset="0" stop-color="#2b1fd6"/><stop offset="1" stop-color="#0e7fae"/></linearGradient></defs><rect width="320" height="170" fill="#0c0b2e"/><rect y="128" width="320" height="42" fill="#141245"/><g transform="translate(40 50)"><path d="M10 62 L40 50 L170 50 L215 60 L232 72 L10 76Z" fill="url(#kg)"/><path d="M70 50 L86 14 L104 14 L112 50Z" fill="#16c6e6"/><circle cx="96" cy="8" r="13" fill="#eef1ff"/><rect x="92" y="2" width="16" height="8" rx="3" fill="#0c0b2e"/><path d="M160 50 L176 30 L184 30" fill="none" stroke="#eef1ff" stroke-width="5" stroke-linecap="round"/><circle cx="38" cy="80" r="20" fill="#07061f"/><circle cx="38" cy="80" r="8" fill="#aab0d6"/><circle cx="198" cy="82" r="18" fill="#07061f"/><circle cx="198" cy="82" r="7" fill="#aab0d6"/></g><text x="300" y="158" text-anchor="end" font-family="Saira,sans-serif" font-size="12" fill="#aab0d6">Photo coming soon</text></svg>`,
+smoke:`<svg viewBox="0 0 320 170" aria-hidden="true"><rect width="320" height="170" fill="#2a2d4a"/><rect y="120" width="320" height="50" fill="#2f7d3a"/><g fill="#e9ecef"><circle cx="150" cy="90" r="26" opacity=".5"/><circle cx="110" cy="84" r="34" opacity=".35"/><circle cx="64" cy="76" r="40" opacity=".22"/></g><g fill="#b8946a"><circle cx="250" cy="138" r="16" opacity=".6"/><circle cx="280" cy="132" r="22" opacity=".4"/></g><g transform="translate(195 92)"><rect x="-40" y="-20" width="16" height="10" rx="3" fill="#111"/><rect x="-40" y="10" width="16" height="10" rx="3" fill="#111"/><rect x="22" y="-18" width="14" height="9" rx="3" fill="#111"/><rect x="22" y="9" width="14" height="9" rx="3" fill="#111"/><path d="M-34 -10 L32 -8 Q46 0 32 8 L-34 10Z" fill="#16c6e6"/><circle cx="-12" cy="0" r="7" fill="#fff"/></g></svg>`,
+dirt:`<svg viewBox="0 0 320 170" aria-hidden="true"><rect width="320" height="170" fill="#141245"/><ellipse cx="160" cy="85" rx="140" ry="68" fill="#8a5a34"/><ellipse cx="160" cy="85" rx="140" ry="68" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="14 14"/><ellipse cx="160" cy="85" rx="140" ry="68" fill="none" stroke="#d7192a" stroke-width="7" stroke-dasharray="14 14" stroke-dashoffset="14"/><ellipse cx="160" cy="85" rx="88" ry="30" fill="#2f7d3a"/><rect x="155" y="113" width="10" height="40" fill="#eef0f2" opacity=".85"/></svg>`,
+oval:`<svg viewBox="0 0 320 170" aria-hidden="true"><rect width="320" height="170" fill="#141245"/><ellipse cx="160" cy="85" rx="140" ry="68" fill="#2a2d4a"/><ellipse cx="160" cy="85" rx="140" ry="68" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="14 14"/><ellipse cx="160" cy="85" rx="140" ry="68" fill="none" stroke="#d7192a" stroke-width="7" stroke-dasharray="14 14" stroke-dashoffset="14"/><ellipse cx="160" cy="85" rx="88" ry="30" fill="#2f7d3a"/><rect x="155" y="113" width="10" height="40" fill="#eef0f2" opacity=".85"/></svg>`
+};
+const M='https://www.mediafire.com/file/';
+const pics={'LRD Tillotson T4':['img/t4-2.jpg','img/t4-1.jpg'],'LRD 206 Cadet':['img/206c-1.jpg','img/206c-2.jpg'],'LRD T4 Cadet':['img/t4c-1.jpg','img/t4c-2.jpg','img/t4c-3.jpg'],'LRD Formula KFX':['img/kfx-1.jpg','img/kfx-2.jpg'],'LRD 206 Senior':['img/206s-2.jpg','img/206s-1.jpg'],'LRD Outlaw':['img/outlaw-2.jpg','img/outlaw-1.jpg'],'LRD TKT 100':['img/tkt100-1.jpg','img/tkt100-2.jpg'],'LRD TKT 125':['img/tkt125-2.jpg','img/tkt125-1.jpg'],'LRD Mini Bodyworks':['img/bw-1.jpg','img/bw-2.jpg','img/bw-3.jpg']};
+const karts=[['LRD Tillotson T4','4phk47n26bpjbcp/LRD_T4.zip'],['LRD 206 Cadet','jqt3ab1nitd6qs7/LRD_206_Cadet_V5.zip'],['LRD T4 Cadet','8q7y626zmxtx57t/LRD_T4_Cadet_V2.zip'],['LRD Formula KFX','uhb7dsbh0s0ia6o/LRD_KFX_Rotax.zip'],['LRD 206 Senior','4gc8s3h08albgun/LRD_206_Senior.zip'],['LRD Outlaw','y0xkh2uryj43tmu/LRD_OUTLAW_V2.zip'],['LRD TKT 100','989c70sxquoc01z/LRD_TKT_100.zip'],['LRD TKT 125','49qtalgb4cugd3l/LRD_TKT_125.zip']];
+const mods=[...karts.map(([t,f])=>({c:'kart',a:'kart',t,k:'Kart',p:'',$:'Free',u:M+f+'/file',imgs:pics[t]})),
+{c:'bodyworks',a:'kart',t:'LRD Mini Bodyworks',k:'Cadet bodywork',p:'',$:'Free',u:M+'3uj3iae986ltotb/LRD_Mini_Bodyworks.zip/file',imgs:pics['LRD Mini Bodyworks']},
+{c:'other',a:'smoke',t:'Tire Smoke & Dust',k:'In-game plugin',p:'Smoke on asphalt and concrete, dust on grass, dirt and gravel. Visible on every kart in multiplayer, with an in-game settings panel. To install, read the README.',$:'$10',u:'#pay-smoke',imgs:['img/smoke-1.jpg','img/smoke-2.jpg','img/smoke-3.jpg']},
+{c:'track',a:'dirt',t:'LRD KYNETIC SPEEDWAY Dirt',k:'Track',p:'',$:'Free',u:M+'k34oitx5qdfms7e/KYN_SPEEDWAY_DIRT.pkz/file',imgs:['img/kyn-dirt-1.jpg']},
+{c:'track',a:'oval',t:'LRD KYNETIC SPEEDWAY Asphalt',k:'Track',p:'',$:'Free',u:M+'zaq4lidwelfl6yp/KYN_SPEEDWAY_ASPHALT.pkz/file',imgs:['img/kyn-asph-1.jpg']}
+];
+const ph=m=>m.imgs?`<div class="ph"><div class="sl">${m.imgs.map((x,i)=>`<img src="${x}" alt="${m.t} photo ${i+1}" loading="lazy">`).join('')}</div>${m.imgs.length>1?`<button class="pv" type="button" aria-label="Previous photo">&#8249;</button><button class="nx" type="button" aria-label="Next photo">&#8250;</button><span class="ct">1 / ${m.imgs.length}</span>`:''}</div>`:art[m.a];
+const card=m=>`<article class="card">${ph(m)}<div class="b"><span class="k">${m.k}</span><h3>${m.t.replace('&','&amp;')}</h3>${m.p?`<p>${m.p}</p>`:''}<div class="f"><span class="price">${m.$}</span><a class="btn y" href="${m.u||'#contact'}"${m.u&&m.u.startsWith('http')?' target="_blank" rel="noopener"':''}>${m.$==='Free'?'Download':'Buy now'}</a></div></div></article>`;
+for(const c of['kart','track','bodyworks','other'])document.getElementById('g-'+c).innerHTML=mods.filter(m=>m.c===c).map(card).join('');
+
+document.addEventListener('click',e=>{const b=e.target.closest('.ph button');if(!b)return;const sl=b.parentNode.querySelector('.sl');sl.scrollBy({left:(b.classList.contains('nx')?1:-1)*sl.clientWidth,behavior:'smooth'})});
+document.querySelectorAll('.ph .sl').forEach(sl=>sl.addEventListener('scroll',()=>{const c=sl.parentNode.querySelector('.ct');if(c)c.textContent=Math.round(sl.scrollLeft/sl.clientWidth)+1+' / '+sl.children.length},{passive:true}));
+const surf=[['Asphalt','Tire smoke','#e9ecef',92],['Concrete','Tire smoke','#cfd3d8',80],['Grass','Dust','#7fbf6a',64],['Dirt','Dust','#c89a64',76],['Gravel','Dust','#b9b0a2',70],['Rain','Off','#5b8fd6',18]];
+document.getElementById('surf').innerHTML=surf.map(s=>`<div><b>${s[0]}</b><span style="width:${s[3]}%;background:${s[2]}">${s[1]}</span></div>`).join('');
+
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const t=b.textContent;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied'}catch(e){b.textContent='Select and copy above'}setTimeout(()=>b.textContent=t,1600)}));
+const ORDER_URL='https://script.google.com/macros/s/AKfycbzTtL4rRJHJ9zkCyy_1CBKW9S0R1gcEZUDVrhVPePz5dNjpz4ObdmEovPH-GiMp-3AmBQ/exec';
+const paid={smoke:{t:'Tire Smoke & Dust',$:10,img:'img/smoke-1.jpg',back:'#other',note:'To install, read the README included in the download.'}};
+let cur='smoke';
+const $=i=>document.getElementById(i);
+const chk=()=>{const a=$('g1').value.trim(),b=$('g2').value.trim(),m=$('gm'),e=$('em').value.trim(),d=$('dc').value.trim();
+  const eok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e),hex=/^[0-9A-F]+$/i,hok=(!a||hex.test(a))&&(!b||hex.test(b)),gok=a.length>0&&hex.test(a)&&a===b,cok=eok||d.length>1,ok=gok&&cok;
+  m.className='gm'+(ok?' ok':(!hok||(b&&a!==b)?' bad':''));
+  m.textContent=ok?'All set. Choose how to pay.':!hok?'GUID must be hex characters (0-9, A-F).':(b&&a!==b?'GUIDs don\'t match yet.':(gok&&!cok?'Add your email or Discord so I can send your mod.':'Fill in your email or Discord, then your GUID twice, to unlock payment.'));
+  $('ppb').setAttribute('aria-disabled',String(!ok));$('zbtn').disabled=!ok;$('copyo').disabled=!ok;
+  const pn=$('pn').value.trim(),sok=ok&&pn.length>1,it=paid[cur];
+  if(ORDER_URL){$('subo').hidden=false;$('copyo').hidden=true;$('copyhelp').hidden=true;$('subo').setAttribute('aria-disabled',String(!sok));
+    $('subo').href=sok?ORDER_URL+'?'+new URLSearchParams({mod:it.t,price:'$'+it.$,email:e,discord:d,guid:a,payname:pn}):'#'}
+  return ok};
+const setPay=id=>{cur=id;const it=paid[id];$('cot').textContent=it.t;$('coamt').textContent='$'+it.$;$('coimg').src=it.img;$('coimg').alt=it.t;
+  $('ppb').href='https://www.paypal.com/paypalme/Kurtchenk/'+it.$+'USD';document.querySelectorAll('.zamt').forEach(e=>e.textContent='$'+it.$);$('conote').textContent=it.note;
+  const bk=document.querySelector('#pay .wrap > a');if(bk)bk.href=it.back;chk()};
+['em','dc','g1','g2','pn'].forEach(i=>$(i).addEventListener('input',chk));
+['g1','g2'].forEach(i=>$(i).addEventListener('input',()=>{const el=$(i),p=el.selectionStart,u=el.value.toUpperCase().replace(/\s/g,'');if(u!==el.value){el.value=u;try{el.setSelectionRange(p,p)}catch(e){}chk()}}));
+$('copyo').addEventListener('click',async()=>{if(!chk())return;const it=paid[cur];const t=`LR Designs order\nMod: ${it.t}\nPrice: $${it.$}\nGUID: ${$('g1').value.trim()}\nEmail: ${$('em').value.trim()||'-'}\nDiscord: ${$('dc').value.trim()||'-'}\nPaid with (PayPal or Zelle name): ${$('pn').value.trim()}`;
+  const b=$('copyo'),o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied, now send it to me'}catch(e){b.textContent='Copy failed, write it out instead'}setTimeout(()=>b.textContent=o,2500)});
+const views=['pay','kart','track','bodyworks','other','contact'];
+const route=()=>{let h=location.hash.slice(1);if(h==='pay')h='pay-smoke';const pid=h.startsWith('pay-')?h.slice(4):null;if(pid&&paid[pid]){setPay(pid);h='pay'}const v=views.includes(h)?h:'home';
+  document.querySelectorAll('[data-v]').forEach(e=>e.classList.toggle('on',e.dataset.v===v));
+  document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));
+  window.scrollTo(0,0)};
+addEventListener('hashchange',route);route();
+{const sh=document.getElementById('show'),im=[...sh.querySelectorAll('img')],dt=document.getElementById('dots');let k=0,tm;
+dt.innerHTML=im.map((_,i)=>`<button type="button" aria-label="Show photo ${i+1}"></button>`).join('');
+const go=n=>{k=(n+im.length)%im.length;im.forEach((x,i)=>x.classList.toggle('on',i===k));[...dt.children].forEach((b,i)=>b.toggleAttribute('aria-current',i===k))};
+const play=()=>{clearInterval(tm);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)tm=setInterval(()=>go(k+1),4500)};
+dt.addEventListener('click',e=>{const b=e.target.closest('button');if(b){go([...dt.children].indexOf(b));play()}});go(0);play();}
+{const zm=document.getElementById('zm');document.getElementById('zbtn').addEventListener('click',()=>zm.classList.add('open'));
+document.getElementById('zx').addEventListener('click',()=>zm.classList.remove('open'));zm.addEventListener('click',e=>{if(e.target===zm)zm.classList.remove('open')});
+addEventListener('keydown',e=>{if(e.key==='Escape')zm.classList.remove('open')});}
+const qa=[
+['What is GUID locking?','Every paid mod is locked to your Kart Racing Pro GUID, so the file you get only works on your account. Enter your GUID at checkout and you\'ll get a version locked to you.'],
+['Where do I find my GUID?','Go to Profiles and click the + button next to the long number starting with FF. That number is your GUID.'],
+['Which version of Kart Racing Pro do these work with?','Check each mod\'s page for the KRP build it was tested on. If something breaks after a game update, get in touch and it will be looked at.'],
+['Do other players need the smoke plugin too?','You see the effects on every kart on track, including other players\' karts, from your own install.'],
+['Where can I get help or report a bug?','Join the LR Designs Discord, message lukreeeeee on Discord, or email lrcracing323@gmail.com.']
+];
+document.getElementById('qa').innerHTML=qa.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+}
+</script>
+</body>
+</html>
