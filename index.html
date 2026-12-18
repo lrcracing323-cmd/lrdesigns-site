@@ -422,7 +422,7 @@ const chk=()=>{const a=$('g1').value.trim(),b=$('g2').value.trim(),m=$('gm'),e=$
   return ok};
 const setPay=id=>{cur=id;loadGuid();const it=paid[id];$('cot').textContent=it.t;$('coimg').src=it.img;$('coimg').alt=it.t;
   if($('pc').value.trim())applyCode();else{applied=null;showPrice()}$('conote').textContent=it.note;
-  const bk=document.querySelector('#pay .wrap > a');if(bk)bk.href=it.back;chk()};
+  const bk=document.querySelector('#pay .wrap > a');if(bk){bk.href=it.back;bk.textContent='\u2039 Back to '+({'#bodyworks':'Bodywork','#other':'Other mods','#kart':'Kart mods','#track':'Track mods'}[it.back]||'mods')}chk()};
 ['em','dc','g1','g2','pn'].forEach(i=>$(i).addEventListener('input',chk));
 $('pcb').addEventListener('click',applyCode);$('pc').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();applyCode()}});
 const SK='lrd-checkout',FIELDS=['em','dc','g1','g2','pn','pc'];
