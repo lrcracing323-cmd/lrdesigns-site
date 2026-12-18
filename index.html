@@ -283,7 +283,7 @@ nav a:hover{color:#fff;background:#221f6b}
       <p class="gm" id="gm" aria-live="polite">Fill in your email or Discord, then your GUID twice, to unlock payment.</p>
       <a class="btn pp" id="ppb" href="#" target="_blank" rel="noopener" aria-disabled="true">Pay with PayPal</a>
       <button class="btn ze" type="button" id="zbtn" disabled>Pay with Zelle</button>
-      <div class="after"><b>After paying:</b> enter the name you paid with, then press Submit order. You'll get your GUID-locked download once the payment is confirmed.
+      <div class="after"><b>After paying:</b> enter the name you paid with, then press Submit order. You'll get your GUID-locked download once the payment is confirmed. <b>GUID-locked mods are delivered within 24–48 hours.</b>
         <label for="pn" style="display:block;margin:12px 0 6px;color:var(--ink);font-weight:600">PayPal or Zelle name</label>
         <input id="pn" autocomplete="name" placeholder="Name on your payment" style="width:100%">
         <a class="btn" id="subo" href="#" target="_blank" rel="noopener" aria-disabled="true" style="margin-top:10px;width:100%;background:var(--yel);color:#07061f" hidden>Submit order</a>
@@ -394,11 +394,14 @@ const setPay=id=>{cur=id;loadGuid();const it=paid[id];$('cot').textContent=it.t;
   $('ppb').href='https://www.paypal.com/paypalme/Kurtchenk/'+it.$+'USD';document.querySelectorAll('.zamt').forEach(e=>e.textContent='$'+it.$);$('conote').textContent=it.note;
   const bk=document.querySelector('#pay .wrap > a');if(bk)bk.href=it.back;chk()};
 ['em','dc','g1','g2','pn'].forEach(i=>$(i).addEventListener('input',chk));
-const GK='lrd-guid';
-const loadGuid=()=>{try{const g=localStorage.getItem(GK);if(g&&!$('g1').value&&!$('g2').value){$('g1').value=g;$('g2').value=g}}catch(e){}};
-$('subo').addEventListener('click',()=>{if($('subo').getAttribute('aria-disabled')==='true')return;
-  try{localStorage.setItem(GK,$('g1').value.trim())}catch(e){}
-  setTimeout(()=>{['em','dc','pn'].forEach(i=>$(i).value='');chk();$('gm').textContent='Order sent! Your GUID is saved for next time.';$('gm').className='gm ok'},300)});
+const SK='lrd-checkout',FIELDS=['em','dc','g1','g2','pn'];
+const saveInfo=()=>{try{const o={};FIELDS.forEach(i=>o[i]=$(i).value);localStorage.setItem(SK,JSON.stringify(o))}catch(e){}};
+const loadGuid=()=>{try{const o=JSON.parse(localStorage.getItem(SK)||'null');
+  if(o)FIELDS.forEach(i=>{if(!$(i).value&&typeof o[i]==='string')$(i).value=o[i]});
+  else{const g=localStorage.getItem('lrd-guid');if(g&&!$('g1').value){$('g1').value=g;$('g2').value=g}}}catch(e){}};
+FIELDS.forEach(i=>$(i).addEventListener('input',saveInfo));
+$('subo').addEventListener('click',()=>{if($('subo').getAttribute('aria-disabled')==='true')return;saveInfo();
+  setTimeout(()=>{$('gm').textContent='Order sent! Your details are saved for next time.';$('gm').className='gm ok'},300)});
 ['g1','g2'].forEach(i=>$(i).addEventListener('input',()=>{const el=$(i),p=el.selectionStart,u=el.value.toUpperCase().replace(/\s/g,'');if(u!==el.value){el.value=u;try{el.setSelectionRange(p,p)}catch(e){}chk()}}));
 $('copyo').addEventListener('click',async()=>{if(!chk())return;const it=paid[cur];const t=`LR Designs order\nMod: ${it.t}\nPrice: $${it.$}\nGUID: ${$('g1').value.trim()}\nEmail: ${$('em').value.trim()||'-'}\nDiscord: ${$('dc').value.trim()||'-'}\nPaid with (PayPal or Zelle name): ${$('pn').value.trim()}`;
   const b=$('copyo'),o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied, now send it to me'}catch(e){b.textContent='Copy failed, write it out instead'}setTimeout(()=>b.textContent=o,2500)});
