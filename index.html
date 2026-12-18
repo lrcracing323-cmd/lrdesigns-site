@@ -155,6 +155,11 @@ nav a:hover{color:#fff;background:#221f6b}
 .card .k{font-size:14px;color:var(--mute)}
 .card p{margin:0;color:var(--mute)}
 .card .f{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
+.ins{border:1px solid var(--line);border-radius:8px;padding:0 12px;background:var(--bg)}
+.ins summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.ins p{margin:0 0 12px;font-size:15px;color:var(--ink)}
+.ins code{font-size:13px;background:var(--panel);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.ins a{color:var(--yel)}
 .price{font:800 28px "Saira Condensed",sans-serif}
 .note{font-size:13px;color:var(--mute);margin-top:16px}
 </style>
@@ -343,6 +348,15 @@ smoke:`<svg viewBox="0 0 320 170" aria-hidden="true"><rect width="320" height="1
 dirt:`<svg viewBox="0 0 320 170" aria-hidden="true"><rect width="320" height="170" fill="#141245"/><ellipse cx="160" cy="85" rx="140" ry="68" fill="#8a5a34"/><ellipse cx="160" cy="85" rx="140" ry="68" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="14 14"/><ellipse cx="160" cy="85" rx="140" ry="68" fill="none" stroke="#d7192a" stroke-width="7" stroke-dasharray="14 14" stroke-dashoffset="14"/><ellipse cx="160" cy="85" rx="88" ry="30" fill="#2f7d3a"/><rect x="155" y="113" width="10" height="40" fill="#eef0f2" opacity=".85"/></svg>`,
 oval:`<svg viewBox="0 0 320 170" aria-hidden="true"><rect width="320" height="170" fill="#141245"/><ellipse cx="160" cy="85" rx="140" ry="68" fill="#2a2d4a"/><ellipse cx="160" cy="85" rx="140" ry="68" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="14 14"/><ellipse cx="160" cy="85" rx="140" ry="68" fill="none" stroke="#d7192a" stroke-width="7" stroke-dasharray="14 14" stroke-dashoffset="14"/><ellipse cx="160" cy="85" rx="88" ry="30" fill="#2f7d3a"/><rect x="155" y="113" width="10" height="40" fill="#eef0f2" opacity=".85"/></svg>`
 };
+const P='<code>Documents / PiBoSo / Kart Racing Pro</code>';
+const PM='<code>Documents / PiBoSo / Kart Racing Pro / Mods</code>';
+const I_KART=`Install the <b>engines</b> and <b>karts</b> folders into ${PM} and they will auto sort.`;
+const I_PKZ=`Install the <b>mods.pkz</b> into ${P}. If there is already another mods.pkz, rename it to use the new one, then install.`;
+const INS={'LRD Tillotson T4':I_KART,'LRD 206 Cadet':I_KART,'LRD T4 Cadet':I_KART,'LRD 206 Senior':I_KART,'LRD TKT 100':I_KART,'LRD TKT 125':I_KART,
+'LRD Formula KFX':I_PKZ,'LRD Outlaw':I_PKZ,
+'LRD Mini Bodyworks':`Install the <b>bodyworks</b> folder into ${PM} and it will auto sort. Get paints in the <a href="https://discord.gg/uKtUN7AWyN" target="_blank" rel="noopener">Discord</a>.`,
+'LRD KYNETIC SPEEDWAY Asphalt':'Install the <b>KYN_SPEEDWAY_ASPHALT.pkz</b> into <code>Documents / PiBoSo / Kart Racing Pro / Mods / tracks</code>.',
+'LRD KYNETIC SPEEDWAY Dirt':'Install the <b>KYN_SPEEDWAY_DIRT.pkz</b> into <code>Documents / PiBoSo / Kart Racing Pro / Mods / tracks</code>.'};
 const M='https://www.mediafire.com/file/';
 const pics={'LRD Tillotson T4':['img/t4-2.jpg','img/t4-1.jpg'],'LRD 206 Cadet':['img/206c-1.jpg','img/206c-2.jpg'],'LRD T4 Cadet':['img/t4c-1.jpg','img/t4c-2.jpg','img/t4c-3.jpg'],'LRD Formula KFX':['img/kfx-1.jpg','img/kfx-2.jpg'],'LRD 206 Senior':['img/206s-2.jpg','img/206s-1.jpg'],'LRD Outlaw':['img/outlaw-2.jpg','img/outlaw-1.jpg'],'LRD TKT 100':['img/tkt100-1.jpg','img/tkt100-2.jpg'],'LRD TKT 125':['img/tkt125-2.jpg','img/tkt125-1.jpg'],'LRD Mini Bodyworks':['img/bw-1.jpg','img/bw-2.jpg','img/bw-3.jpg']};
 const karts=[['LRD Tillotson T4','4phk47n26bpjbcp/LRD_T4.zip'],['LRD 206 Cadet','jqt3ab1nitd6qs7/LRD_206_Cadet_V5.zip'],['LRD T4 Cadet','8q7y626zmxtx57t/LRD_T4_Cadet_V2.zip'],['LRD Formula KFX','uhb7dsbh0s0ia6o/LRD_KFX_Rotax.zip'],['LRD 206 Senior','4gc8s3h08albgun/LRD_206_Senior.zip'],['LRD Outlaw','y0xkh2uryj43tmu/LRD_OUTLAW_V2.zip'],['LRD TKT 100','989c70sxquoc01z/LRD_TKT_100.zip'],['LRD TKT 125','49qtalgb4cugd3l/LRD_TKT_125.zip']];
@@ -354,7 +368,7 @@ const mods=[...karts.map(([t,f])=>({c:'kart',a:'kart',t,k:'Kart',p:'',$:'Free',u
 {c:'track',a:'oval',t:'LRD KYNETIC SPEEDWAY Asphalt',k:'Track',p:'',$:'Free',u:M+'zaq4lidwelfl6yp/KYN_SPEEDWAY_ASPHALT.pkz/file',imgs:['img/kyn-asph-1.jpg']}
 ];
 const ph=m=>m.imgs?`<div class="ph"><div class="sl">${m.imgs.map((x,i)=>{const o=typeof x==='string'?{s:x}:x;return `<figure><img src="${o.s}" alt="${m.t} photo ${i+1}" loading="lazy">${o.c?`<figcaption>${o.c}</figcaption>`:''}</figure>`}).join('')}</div>${m.imgs.length>1?`<button class="pv" type="button" aria-label="Previous photo">&#8249;</button><button class="nx" type="button" aria-label="Next photo">&#8250;</button><span class="ct">1 / ${m.imgs.length}</span>`:''}</div>`:art[m.a];
-const card=m=>`<article class="card">${ph(m)}<div class="b"><span class="k">${m.k}</span><h3>${m.t.replace('&','&amp;')}</h3>${m.p?`<p>${m.p}</p>`:''}<div class="f"><span class="price">${m.$}</span><a class="btn y" href="${m.u||'#contact'}"${m.u&&m.u.startsWith('http')?' target="_blank" rel="noopener"':''}>${m.$==='Free'?'Download':'Buy now'}</a></div></div></article>`;
+const card=m=>`<article class="card">${ph(m)}<div class="b"><span class="k">${m.k}</span><h3>${m.t.replace('&','&amp;')}</h3>${m.p?`<p>${m.p}</p>`:''}${INS[m.t]?`<details class="ins"><summary>How to install</summary><p>${INS[m.t]}</p></details>`:''}<div class="f"><span class="price">${m.$}</span><a class="btn y" href="${m.u||'#contact'}"${m.u&&m.u.startsWith('http')?' target="_blank" rel="noopener"':''}>${m.$==='Free'?'Download':'Buy now'}</a></div></div></article>`;
 for(const c of['kart','track','bodyworks','other'])document.getElementById('g-'+c).innerHTML=mods.filter(m=>m.c===c).map(card).join('');
 
 document.addEventListener('click',e=>{const b=e.target.closest('.ph button');if(!b)return;const sl=b.parentNode.querySelector('.sl');sl.scrollBy({left:(b.classList.contains('nx')?1:-1)*sl.clientWidth,behavior:'smooth'})});
