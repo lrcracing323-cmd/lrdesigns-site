@@ -238,6 +238,10 @@ nav a:hover{color:#fff;background:#221f6b}
 .co img{width:100%;height:auto;border-radius:12px;display:block}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:14px}
 .box h3{font-size:32px;font-weight:800}
+.promo-in{display:flex;flex-direction:column;gap:6px}
+.pcr{display:flex;gap:8px}.pcr input{flex:1;text-transform:uppercase}
+.pcr .btn{background:var(--red);color:#fff;min-height:46px}
+.amt s{color:var(--mute);font-size:28px;margin-right:8px}
 .box .amt{font:800 44px "Saira Condensed",sans-serif;color:var(--yel)}
 .pp{background:#ffc439;color:#0b1f5c;font-weight:700;min-height:52px;font-size:17px}
 .pp:hover{background:#f2b52e}
@@ -271,6 +275,9 @@ nav a:hover{color:#fff;background:#221f6b}
     <div class="box">
       <h3 id="cot">Tire Smoke &amp; Dust</h3>
       <span class="amt" id="coamt">$10</span>
+      <div class="promo-in"><label for="pc">Promo code</label>
+        <div class="pcr"><input id="pc" autocomplete="off" spellcheck="false" placeholder="Enter code"><button class="btn" type="button" id="pcb">Apply</button></div>
+        <p class="gm" id="pcm" aria-live="polite"></p></div>
       <label for="em">Enter email</label>
       <input id="em" type="email" autocomplete="email" placeholder="you@example.com">
       <label for="dc">Enter Discord</label>
@@ -382,6 +389,27 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
 const ORDER_URL='https://script.google.com/macros/s/AKfycbzTtL4rRJHJ9zkCyy_1CBKW9S0R1gcEZUDVrhVPePz5dNjpz4ObdmEovPH-GiMp-3AmBQ/exec';
 const paid={senior:{t:'LRD 2026 Senior Pack',$:10,img:'img/hero-1.jpg',back:'#bodyworks',note:'To install, read the README included in the download.'},smoke:{t:'Tire Smoke & Dust',$:10,img:'img/smoke-1.jpg',back:'#other',note:'To install, read the README included in the download.'}};
 let cur='smoke';
+// Promo codes are stored as SHA-256 hashes of the uppercase code. off: amount, type: '%' or '$',
+// only: list of product ids it works on (omit for all), exp: last valid day (YYYY-MM-DD, omit for none).
+const COUPONS={};
+let applied=null;
+const sha=async t=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')};
+const money=n=>'$'+(Number.isInteger(n)?n:n.toFixed(2));
+const total=()=>{const it=paid[cur];if(!applied)return it.$;const c=applied.c;let t=c.type==='%'?it.$*(1-c.off/100):it.$-c.off;return Math.max(0,Math.round(t*100)/100)};
+const priceLabel=()=>money(total())+(applied?' (code '+applied.code+')':'');
+const showPrice=()=>{const it=paid[cur],t=total();
+  $('coamt').innerHTML=applied?`<s>${money(it.$)}</s>${money(t)}`:money(t);
+  $('ppb').href='https://www.paypal.com/paypalme/Kurtchenk/'+(Number.isInteger(t)?t:t.toFixed(2))+'USD';
+  document.querySelectorAll('.zamt').forEach(e=>e.textContent=money(t))};
+const applyCode=async()=>{const code=$('pc').value.trim().toUpperCase(),m=$('pcm');applied=null;
+  if(!code){m.textContent='';m.className='gm';showPrice();chk();return}
+  let c=null;try{c=COUPONS[await sha(code)]}catch(e){}
+  const today=new Date();const ymd=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
+  if(!c){m.textContent='That code isn\'t valid.';m.className='gm bad'}
+  else if(c.exp&&ymd>c.exp){m.textContent='That code has expired.';m.className='gm bad'}
+  else if(c.only&&!c.only.includes(cur)){m.textContent='That code doesn\'t work on this product.';m.className='gm bad'}
+  else{applied={code,c};m.textContent='Code applied: '+(c.type==='%'?c.off+'% off':money(c.off)+' off')+'.';m.className='gm ok'}
+  showPrice();chk()};
 const $=i=>document.getElementById(i);
 const chk=()=>{const a=$('g1').value.trim(),b=$('g2').value.trim(),m=$('gm'),e=$('em').value.trim(),d=$('dc').value.trim();
   const eok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e),hex=/^[0-9A-F]+$/i,hok=(!a||hex.test(a))&&(!b||hex.test(b)),gok=a.length>0&&hex.test(a)&&a===b,cok=eok||d.length>1,ok=gok&&cok;
@@ -390,12 +418,13 @@ const chk=()=>{const a=$('g1').value.trim(),b=$('g2').value.trim(),m=$('gm'),e=$
   $('ppb').setAttribute('aria-disabled',String(!ok));$('zbtn').disabled=!ok;$('copyo').disabled=!ok;
   const pn=$('pn').value.trim(),sok=ok&&pn.length>1,it=paid[cur];
   if(ORDER_URL){$('subo').hidden=false;$('copyo').hidden=true;$('copyhelp').hidden=true;$('subo').setAttribute('aria-disabled',String(!sok));
-    $('subo').href=sok?ORDER_URL+'?'+new URLSearchParams({mod:it.t,price:'$'+it.$,email:e,discord:d,guid:a,payname:pn}):'#'}
+    $('subo').href=sok?ORDER_URL+'?'+new URLSearchParams({mod:it.t,price:priceLabel(),email:e,discord:d,guid:a,payname:pn}):'#'}
   return ok};
-const setPay=id=>{cur=id;loadGuid();const it=paid[id];$('cot').textContent=it.t;$('coamt').textContent='$'+it.$;$('coimg').src=it.img;$('coimg').alt=it.t;
-  $('ppb').href='https://www.paypal.com/paypalme/Kurtchenk/'+it.$+'USD';document.querySelectorAll('.zamt').forEach(e=>e.textContent='$'+it.$);$('conote').textContent=it.note;
+const setPay=id=>{cur=id;loadGuid();const it=paid[id];$('cot').textContent=it.t;$('coimg').src=it.img;$('coimg').alt=it.t;
+  if($('pc').value.trim())applyCode();else{applied=null;showPrice()}$('conote').textContent=it.note;
   const bk=document.querySelector('#pay .wrap > a');if(bk)bk.href=it.back;chk()};
 ['em','dc','g1','g2','pn'].forEach(i=>$(i).addEventListener('input',chk));
+$('pcb').addEventListener('click',applyCode);$('pc').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();applyCode()}});
 const SK='lrd-checkout',FIELDS=['em','dc','g1','g2','pn'];
 const saveInfo=()=>{try{const o={};FIELDS.forEach(i=>o[i]=$(i).value);localStorage.setItem(SK,JSON.stringify(o))}catch(e){}};
 const loadGuid=()=>{try{const o=JSON.parse(localStorage.getItem(SK)||'null');
@@ -405,7 +434,7 @@ FIELDS.forEach(i=>$(i).addEventListener('input',saveInfo));
 $('subo').addEventListener('click',()=>{if($('subo').getAttribute('aria-disabled')==='true')return;saveInfo();
   setTimeout(()=>{$('gm').textContent='Order sent! Your details are saved for next time.';$('gm').className='gm ok'},300)});
 ['g1','g2'].forEach(i=>$(i).addEventListener('input',()=>{const el=$(i),p=el.selectionStart,u=el.value.toUpperCase().replace(/\s/g,'');if(u!==el.value){el.value=u;try{el.setSelectionRange(p,p)}catch(e){}chk()}}));
-$('copyo').addEventListener('click',async()=>{if(!chk())return;const it=paid[cur];const t=`LR Designs order\nMod: ${it.t}\nPrice: $${it.$}\nGUID: ${$('g1').value.trim()}\nEmail: ${$('em').value.trim()||'-'}\nDiscord: ${$('dc').value.trim()||'-'}\nPaid with (PayPal or Zelle name): ${$('pn').value.trim()}`;
+$('copyo').addEventListener('click',async()=>{if(!chk())return;const it=paid[cur];const t=`LR Designs order\nMod: ${it.t}\nPrice: ${priceLabel()}\nGUID: ${$('g1').value.trim()}\nEmail: ${$('em').value.trim()||'-'}\nDiscord: ${$('dc').value.trim()||'-'}\nPaid with (PayPal or Zelle name): ${$('pn').value.trim()}`;
   const b=$('copyo'),o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied, now send it to me'}catch(e){b.textContent='Copy failed, write it out instead'}setTimeout(()=>b.textContent=o,2500)});
 const views=['pay','kart','track','bodyworks','other','contact'];
 const route=()=>{let h=location.hash.slice(1);if(h==='pay')h='pay-smoke';const pid=h.startsWith('pay-')?h.slice(4):null;if(pid&&paid[pid]){setPay(pid);h='pay'}const v=views.includes(h)?h:'home';
