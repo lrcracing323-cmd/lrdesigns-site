@@ -149,6 +149,22 @@ nav a:hover{color:#fff;background:#221f6b}
 .ph figcaption{position:absolute;left:0;right:0;bottom:0;background:#07061fd9;color:#fff;font-size:14px;font-weight:600;padding:7px 12px;text-align:center}
 .ph button{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;border-radius:50%;background:#07061fcc;color:#fff;font-size:20px;cursor:pointer}
 .ph .pv{left:8px}.ph .nx{right:8px}
+.ph img{cursor:zoom-in}
+#lb{position:fixed;inset:0;z-index:50;background:#05041acc;backdrop-filter:blur(6px);display:none;flex-direction:column}
+#lb.open{display:flex}
+#lb .lbt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;color:#fff}
+#lb .lbt b{font:800 22px "Saira Condensed",sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#lb .lbc{font-size:15px;color:#cfd4f5;white-space:nowrap}
+#lb .lbx{width:44px;height:44px;border:0;border-radius:50%;background:#ffffff1f;color:#fff;font-size:26px;cursor:pointer;flex:none}
+#lb .lbw{position:relative;flex:1;min-height:0}
+#lb .lbs{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+#lb .lbs::-webkit-scrollbar{display:none}
+#lb figure{flex:0 0 100%;margin:0;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 12px 16px}
+#lb figure img{max-width:100%;max-height:100%;min-height:0;object-fit:contain;border-radius:10px}
+#lb figcaption{color:#fff;font-weight:600;margin-top:10px;text-align:center}
+#lb .lbn{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border:0;border-radius:50%;background:#07061fcc;color:#fff;font-size:30px;cursor:pointer}
+#lb .lbp{left:14px}#lb .lbq{right:14px}
+@media(max-width:600px){#lb .lbn{display:none}}
 .ph .ct{position:absolute;right:10px;top:8px;background:#07061fcc;color:#fff;font-size:13px;padding:2px 8px;border-radius:99px}
 .card .b{padding:18px 18px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
 .card h3{font-size:26px;font-weight:800}
@@ -349,6 +365,12 @@ details p{margin:0 0 14px;color:var(--mute);max-width:46em}
   <div id="qa"></div>
 </div></section>
 <div class="kerb"></div>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <div class="lbt"><b id="lbt"></b><span class="lbc" id="lbc"></span><button class="lbx" type="button" id="lbx" aria-label="Close">&times;</button></div>
+  <div class="lbw"><div class="lbs" id="lbs"></div>
+    <button class="lbn lbp" type="button" id="lbp" aria-label="Previous photo">&#8249;</button>
+    <button class="lbn lbq" type="button" id="lbq" aria-label="Next photo">&#8250;</button></div>
+</div>
 <footer><div class="wrap"><span>LR Designs. Unofficial mods for Kart Racing Pro.</span><span>Kart Racing Pro is a product of PiBoSo. Not affiliated.</span></div></footer>
 
 <script>
@@ -384,6 +406,25 @@ for(const c of['kart','track','bodyworks','other'])document.getElementById('g-'+
 
 document.addEventListener('click',e=>{const b=e.target.closest('.ph button');if(!b)return;const sl=b.parentNode.querySelector('.sl');sl.scrollBy({left:(b.classList.contains('nx')?1:-1)*sl.clientWidth,behavior:'smooth'})});
 document.querySelectorAll('.ph .sl').forEach(sl=>sl.addEventListener('scroll',()=>{const c=sl.parentNode.querySelector('.ct');if(c)c.textContent=Math.round(sl.scrollLeft/sl.clientWidth)+1+' / '+sl.children.length},{passive:true}));
+{const lb=document.getElementById('lb'),ls=document.getElementById('lbs'),lc=document.getElementById('lbc');let last=null;
+const cnt=()=>{const n=ls.children.length,i=Math.round(ls.scrollLeft/(ls.clientWidth||1));lc.textContent=(i+1)+' / '+n};
+const go=d=>ls.scrollBy({left:d*ls.clientWidth,behavior:'smooth'});
+const close=()=>{lb.classList.remove('open');document.body.style.overflow='';ls.innerHTML='';if(last)last.focus()};
+document.addEventListener('click',e=>{const im=e.target.closest('.ph figure img');if(!im)return;
+  const card=im.closest('.card'),figs=[...card.querySelectorAll('.ph figure')],start=figs.indexOf(im.closest('figure'));
+  document.getElementById('lbt').textContent=card.querySelector('h3').textContent;
+  ls.innerHTML='';figs.forEach(f=>{const g=document.createElement('figure'),i=document.createElement('img');i.src=f.querySelector('img').src;i.alt=f.querySelector('img').alt;g.appendChild(i);
+    const c=f.querySelector('figcaption');if(c){const fc=document.createElement('figcaption');fc.textContent=c.textContent;g.appendChild(fc)}ls.appendChild(g)});
+  last=im;lb.classList.add('open');document.body.style.overflow='hidden';
+  document.getElementById('lbp').hidden=document.getElementById('lbq').hidden=figs.length<2;
+  requestAnimationFrame(()=>{ls.scrollLeft=start*ls.clientWidth;cnt();document.getElementById('lbx').focus()})});
+ls.addEventListener('scroll',cnt,{passive:true});
+document.getElementById('lbx').addEventListener('click',close);
+document.getElementById('lbp').addEventListener('click',()=>go(-1));
+document.getElementById('lbq').addEventListener('click',()=>go(1));
+ls.addEventListener('click',e=>{if(e.target===ls||e.target.tagName==='FIGURE')close()});
+addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();else if(e.key==='ArrowLeft')go(-1);else if(e.key==='ArrowRight')go(1)});
+addEventListener('hashchange',()=>{if(lb.classList.contains('open'))close()});}
 const surf=[['Asphalt','Tire smoke','#e9ecef',92],['Concrete','Tire smoke','#cfd3d8',80],['Grass','Dust','#7fbf6a',64],['Dirt','Dust','#c89a64',76],['Gravel','Dust','#b9b0a2',70],['Rain','Off','#5b8fd6',18]];
 document.getElementById('surf').innerHTML=surf.map(s=>`<div><b>${s[0]}</b><span style="width:${s[3]}%;background:${s[2]}">${s[1]}</span></div>`).join('');
 
