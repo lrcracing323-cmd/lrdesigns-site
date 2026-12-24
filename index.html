@@ -128,7 +128,7 @@ nav a:hover{color:#fff;background:#221f6b}
     <a href="#kart"><b>Kart mods</b><span>9 karts and a chassis swap, all free</span></a>
     <a href="#track"><b>Track mods</b><span>Kynetic Speedway, dirt and asphalt</span></a>
     <a href="#bodyworks"><b>Bodywork</b><span>Free 2026 Senior Pack and cadet bodywork</span></a>
-    <a href="#other"><b>Other mods</b><span>Tire Smoke &amp; Dust plugin, $10</span></a>
+    <a href="#other"><b>Other mods</b><span>Driver animations and the Tire Smoke &amp; Dust plugin</span></a>
   </div>
 </div></section>
 
@@ -207,7 +207,7 @@ nav a:hover{color:#fff;background:#221f6b}
 </style>
 <section data-v="other" id="other"><div class="wrap">
   <h2>Other mods</h2>
-  <p class="lead">Plugins and extras that add to every session.</p>
+  <p class="lead">Driver animations, plugins and extras that add to every session.</p>
   <div class="grid" id="g-other"></div>
 </div></section>
 <div class="kerb" data-v="other"></div>
@@ -385,19 +385,20 @@ const P='<code>Documents / PiBoSo / Kart Racing Pro</code>';
 const PM='<code>Documents / PiBoSo / Kart Racing Pro / Mods</code>';
 const I_KART=`Install the <b>engines</b> and <b>karts</b> folders into ${PM} and they will auto sort.`;
 const I_PKZ=`Install the <b>mods.pkz</b> into ${P}. If there is already another mods.pkz, rename it to use the new one, then install.`;
-const INS={'LRD Chassis Model Swap':`Rename the file to <b>chassis.pkz</b>, then install the chassis.pkz into ${PM}.`,'LRD 2026 Senior Pack':'Drag the <b>bodyworks.pkz</b> into <code>Documents / PiBoSo / Kart Racing Pro / Mods</code>.','LRD Tillotson T4':I_KART,'LRD 206 Cadet':I_KART,'LRD T4 Cadet':I_KART,'LRD 206 Senior':I_KART,'LRD TKT 100':I_KART,'LRD TKT 125':I_KART,'LRD KZ1':I_KART,
+const INS={'LRD Simple Driver animations':'Drag <b>driver.pkz</b> into your Kart Racing Pro install directory and replace the old one: <code>C:\\Program Files (x86)\\Steam\\steamapps\\common\\Kart Racing Pro</code>','LRD Chassis Model Swap':`Rename the file to <b>chassis.pkz</b>, then install the chassis.pkz into ${PM}.`,'LRD 2026 Senior Pack':'Drag the <b>bodyworks.pkz</b> into <code>Documents / PiBoSo / Kart Racing Pro / Mods</code>.','LRD Tillotson T4':I_KART,'LRD 206 Cadet':I_KART,'LRD T4 Cadet':I_KART,'LRD 206 Senior':I_KART,'LRD TKT 100':I_KART,'LRD TKT 125':I_KART,'LRD KZ1':I_KART,
 'LRD Formula KFX':I_PKZ,'LRD Outlaw':I_PKZ,
 'LRD Mini Bodyworks':`Install the <b>bodyworks</b> folder into ${PM} and it will auto sort. Get paints in the <a href="https://discord.gg/uKtUN7AWyN" target="_blank" rel="noopener">Discord</a>.`,
 'LRD KYNETIC SPEEDWAY Asphalt':'Install the <b>KYN_SPEEDWAY_ASPHALT.pkz</b> into <code>Documents / PiBoSo / Kart Racing Pro / Mods / tracks</code>.',
 'LRD KYNETIC SPEEDWAY Dirt':'Install the <b>KYN_SPEEDWAY_DIRT.pkz</b> into <code>Documents / PiBoSo / Kart Racing Pro / Mods / tracks</code>.'};
 const M='https://www.mediafire.com/file/';
-const pics={'LRD Chassis Model Swap':['img/chassis-1.jpg','img/chassis-2.jpg','img/chassis-3.jpg','img/chassis-4.jpg','img/chassis-5.jpg','img/chassis-6.jpg','img/chassis-7.jpg'],'LRD KZ1':['img/kz1-1.jpg','img/kz1-2.jpg','img/kz1-3.jpg','img/kz1-4.jpg','img/kz1-5.jpg'],'LRD Tillotson T4':['img/t4-2.jpg','img/t4-1.jpg'],'LRD 206 Cadet':['img/206c-1.jpg','img/206c-2.jpg'],'LRD T4 Cadet':['img/t4c-1.jpg','img/t4c-2.jpg','img/t4c-3.jpg'],'LRD Formula KFX':['img/kfx-1.jpg','img/kfx-2.jpg'],'LRD 206 Senior':['img/206s-2.jpg','img/206s-1.jpg'],'LRD Outlaw':['img/outlaw-2.jpg','img/outlaw-1.jpg'],'LRD TKT 100':['img/tkt100-1.jpg','img/tkt100-2.jpg'],'LRD TKT 125':['img/tkt125-2.jpg','img/tkt125-1.jpg'],'LRD Mini Bodyworks':['img/mini-1.jpg','img/mini-2.jpg','img/mini-3.jpg','img/mini-4.jpg','img/mini-5.jpg','img/mini-6.jpg','img/mini-7.jpg','img/mini-8.jpg']};
+const pics={'LRD Simple Driver animations':['img/anim-1.jpg','img/anim-2.jpg','img/anim-3.jpg','img/anim-4.jpg','img/anim-5.jpg','img/anim-6.jpg'],'LRD Chassis Model Swap':['img/chassis-1.jpg','img/chassis-2.jpg','img/chassis-3.jpg','img/chassis-4.jpg','img/chassis-5.jpg','img/chassis-6.jpg','img/chassis-7.jpg'],'LRD KZ1':['img/kz1-1.jpg','img/kz1-2.jpg','img/kz1-3.jpg','img/kz1-4.jpg','img/kz1-5.jpg'],'LRD Tillotson T4':['img/t4-2.jpg','img/t4-1.jpg'],'LRD 206 Cadet':['img/206c-1.jpg','img/206c-2.jpg'],'LRD T4 Cadet':['img/t4c-1.jpg','img/t4c-2.jpg','img/t4c-3.jpg'],'LRD Formula KFX':['img/kfx-1.jpg','img/kfx-2.jpg'],'LRD 206 Senior':['img/206s-2.jpg','img/206s-1.jpg'],'LRD Outlaw':['img/outlaw-2.jpg','img/outlaw-1.jpg'],'LRD TKT 100':['img/tkt100-1.jpg','img/tkt100-2.jpg'],'LRD TKT 125':['img/tkt125-2.jpg','img/tkt125-1.jpg'],'LRD Mini Bodyworks':['img/mini-1.jpg','img/mini-2.jpg','img/mini-3.jpg','img/mini-4.jpg','img/mini-5.jpg','img/mini-6.jpg','img/mini-7.jpg','img/mini-8.jpg']};
 const karts=[['LRD Tillotson T4','4phk47n26bpjbcp/LRD_T4.zip'],['LRD 206 Cadet','jqt3ab1nitd6qs7/LRD_206_Cadet_V5.zip'],['LRD T4 Cadet','8q7y626zmxtx57t/LRD_T4_Cadet_V2.zip'],['LRD Formula KFX','uhb7dsbh0s0ia6o/LRD_KFX_Rotax.zip'],['LRD 206 Senior','4gc8s3h08albgun/LRD_206_Senior.zip'],['LRD Outlaw','y0xkh2uryj43tmu/LRD_OUTLAW_V2.zip'],['LRD TKT 100','989c70sxquoc01z/LRD_TKT_100.zip'],['LRD TKT 125','49qtalgb4cugd3l/LRD_TKT_125.zip']];
 const mods=[
 {c:'kart',a:'kart',t:'LRD Chassis Model Swap',k:'Model swap',p:'',$:'Free',u:'https://discord.gg/uKtUN7AWyN',btn:'Join the Discord to download',imgs:pics['LRD Chassis Model Swap']},
 {c:'kart',a:'kart',t:'LRD KZ1',k:'Kart',p:'',$:'Free',u:'https://discord.gg/uKtUN7AWyN',btn:'Join the Discord to download',imgs:pics['LRD KZ1']},...karts.map(([t,f])=>({c:'kart',a:'kart',t,k:'Kart',p:'',$:'Free',u:M+f+'/file',imgs:pics[t]})),
 {c:'bodyworks',a:'kart',t:'LRD 2026 Senior Pack',k:'Senior bodywork',p:'Senior bodywork pack for Kart Racing Pro. Free to download from the LR Designs Discord.',$:'Free',u:'https://discord.gg/uKtUN7AWyN',btn:'Join the Discord to download',imgs:['img/hero-1.jpg','img/hero-2.jpg','img/hero-3.jpg','img/hero-4.jpg','img/hero-5.jpg','img/senior-w1.jpg','img/senior-w2.jpg','img/senior-w3.jpg','img/senior-w4.jpg','img/senior-w5.jpg','img/senior-w6.jpg','img/senior-w7.jpg','img/senior-w8.jpg','img/senior-w9.jpg']},
 {c:'bodyworks',a:'kart',t:'LRD Mini Bodyworks',k:'Cadet bodywork',p:'',$:'Free',u:'https://discord.gg/uKtUN7AWyN',btn:'Join the Discord to download',imgs:pics['LRD Mini Bodyworks']},
+{c:'other',a:'kart',t:'LRD Simple Driver animations',k:'Driver animations',p:'',$:'Free',u:'https://discord.gg/uKtUN7AWyN',btn:'Join the Discord to download',imgs:pics['LRD Simple Driver animations']},
 {c:'other',a:'smoke',t:'Tire Smoke & Dust',k:'In-game plugin',p:'Smoke on asphalt and concrete, dust on grass, dirt and gravel. Visible on every kart in multiplayer, with an in-game settings panel. To install, read the README.',$:'$10',u:'#pay-smoke',imgs:['img/smoke-1.jpg','img/smoke-2.jpg','img/smoke-3.jpg']},
 {c:'track',a:'dirt',t:'LRD KYNETIC SPEEDWAY Dirt',k:'Track',p:'',$:'Free',u:M+'k34oitx5qdfms7e/KYN_SPEEDWAY_DIRT.pkz/file',imgs:['img/kyn-dirt-1.jpg']},
 {c:'track',a:'oval',t:'LRD KYNETIC SPEEDWAY Asphalt',k:'Track',p:'',$:'Free',u:M+'zaq4lidwelfl6yp/KYN_SPEEDWAY_ASPHALT.pkz/file',imgs:['img/kyn-asph-1.jpg']}
