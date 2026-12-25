@@ -51,7 +51,7 @@ nav a:hover{color:#fff;background:#221f6b}
 </style>
 <header><div class="wrap">
   <a class="logo" href="#top"><img src="logo.png" alt="LR Designs" width="460" height="197"></a>
-  <nav><a href="#kart">Kart mods</a><a href="#track">Track mods</a><a href="#bodyworks">Bodywork</a><a href="#other">Other mods</a><a href="#contact">Contact</a></nav>
+  <nav><a href="#kynetic">KYNETIC KARTS</a><a href="#kart">Kart mods</a><a href="#track">Track mods</a><a href="#bodyworks">Bodywork</a><a href="#other">Other mods</a><a href="#contact">Contact</a></nav>
 </div></header>
 
 <style>
@@ -125,6 +125,7 @@ nav a:hover{color:#fff;background:#221f6b}
 <section id="cats" data-v="home"><div class="wrap">
   <h2>Pick a category</h2>
   <div class="tiles">
+    <a href="#kynetic"><b>KYNETIC KARTS</b><span>Coming soon</span></a>
     <a href="#kart"><b>Kart mods</b><span>9 karts and a chassis swap, all free</span></a>
     <a href="#track"><b>Track mods</b><span>Kynetic Speedway, dirt and asphalt</span></a>
     <a href="#bodyworks"><b>Bodywork</b><span>Free 2026 Senior Pack and cadet bodywork</span></a>
@@ -179,6 +180,13 @@ nav a:hover{color:#fff;background:#221f6b}
 .price{font:800 28px "Saira Condensed",sans-serif}
 .note{font-size:13px;color:var(--mute);margin-top:16px}
 </style>
+<section class="cat" data-v="kynetic" id="kynetic"><div class="wrap">
+  <h2>KYNETIC KARTS</h2>
+  <p class="lead">The KYNETIC KARTS range for Kart Racing Pro.</p>
+  <div class="grid" id="g-kynetic"></div>
+  <div class="soon" id="kyn-soon"><b>Coming soon</b>KYNETIC KARTS are on the way. Join the <a href="https://discord.gg/uKtUN7AWyN" target="_blank" rel="noopener" style="color:var(--yel)">Discord</a> to hear first.</div>
+</div></section>
+
 <section class="cat" data-v="kart" id="kart"><div class="wrap">
   <h2>Kart mods</h2>
   <p class="lead">Nine karts for Kart Racing Pro, from cadet classes up to senior, KZ and outlaw, plus a chassis model swap.</p>
@@ -406,7 +414,7 @@ const mods=[
 ];
 const ph=m=>m.imgs?`<div class="ph"><div class="sl">${m.imgs.map((x,i)=>{const o=typeof x==='string'?{s:x}:x;return `<figure><img src="${o.s}" alt="${m.t} photo ${i+1}" loading="lazy">${o.c?`<figcaption>${o.c}</figcaption>`:''}</figure>`}).join('')}</div>${m.imgs.length>1?`<button class="pv" type="button" aria-label="Previous photo">&#8249;</button><button class="nx" type="button" aria-label="Next photo">&#8250;</button><span class="ct">1 / ${m.imgs.length}</span>`:''}</div>`:art[m.a];
 const card=m=>`<article class="card">${ph(m)}<div class="b"><span class="k">${m.k}</span><h3>${m.t.replace('&','&amp;')}</h3>${m.p?`<p>${m.p}</p>`:''}${INS[m.t]?`<details class="ins"><summary>How to install</summary><p>${INS[m.t]}</p></details>`:''}<div class="f"><span class="price">${m.$}</span><a class="btn y" href="${m.u||'#contact'}"${m.u&&m.u.startsWith('http')?' target="_blank" rel="noopener"':''}>${m.btn||(m.$==='Free'?'Download':'Buy now')}</a></div></div></article>`;
-for(const c of['kart','track','bodyworks','other'])document.getElementById('g-'+c).innerHTML=mods.filter(m=>m.c===c).map(card).join('');
+for(const c of['kynetic','kart','track','bodyworks','other'])document.getElementById('g-'+c).innerHTML=mods.filter(m=>m.c===c).map(card).join('');
 
 document.addEventListener('click',e=>{const b=e.target.closest('.ph button');if(!b)return;const sl=b.parentNode.querySelector('.sl');sl.scrollBy({left:(b.classList.contains('nx')?1:-1)*sl.clientWidth,behavior:'smooth'})});
 document.querySelectorAll('.ph .sl').forEach(sl=>sl.addEventListener('scroll',()=>{const c=sl.parentNode.querySelector('.ct');if(c)c.textContent=Math.round(sl.scrollLeft/sl.clientWidth)+1+' / '+sl.children.length},{passive:true}));
@@ -483,7 +491,7 @@ $('subo').addEventListener('click',()=>{if($('subo').getAttribute('aria-disabled
 ['g1','g2'].forEach(i=>$(i).addEventListener('input',()=>{const el=$(i),p=el.selectionStart,u=el.value.toUpperCase().replace(/\s/g,'');if(u!==el.value){el.value=u;try{el.setSelectionRange(p,p)}catch(e){}chk()}}));
 $('copyo').addEventListener('click',async()=>{if(!chk())return;const it=paid[cur];const t=`LR Designs order\nMod: ${it.t}\nPrice: ${priceLabel()}\nGUID: ${$('g1').value.trim()}\nEmail: ${$('em').value.trim()||'-'}\nDiscord: ${$('dc').value.trim()||'-'}\nPaid with (PayPal or Zelle name): ${$('pn').value.trim()}`;
   const b=$('copyo'),o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied, now send it to me'}catch(e){b.textContent='Copy failed, write it out instead'}setTimeout(()=>b.textContent=o,2500)});
-const views=['pay','kart','track','bodyworks','other','contact'];
+const views=['pay','kynetic','kart','track','bodyworks','other','contact'];
 const route=()=>{let h=location.hash.slice(1);if(h==='pay')h='pay-smoke';const pid=h.startsWith('pay-')?h.slice(4):null;if(pid&&paid[pid]){setPay(pid);h='pay'}const v=views.includes(h)?h:'home';
   document.querySelectorAll('[data-v]').forEach(e=>e.classList.toggle('on',e.dataset.v===v));
   document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v));
@@ -497,6 +505,7 @@ dt.addEventListener('click',e=>{const b=e.target.closest('button');if(b){go([...
 {const zm=document.getElementById('zm');document.getElementById('zbtn').addEventListener('click',()=>zm.classList.add('open'));
 document.getElementById('zx').addEventListener('click',()=>zm.classList.remove('open'));zm.addEventListener('click',e=>{if(e.target===zm)zm.classList.remove('open')});
 addEventListener('keydown',e=>{if(e.key==='Escape')zm.classList.remove('open')});}
+document.getElementById('kyn-soon').hidden=!!document.getElementById('g-kynetic').children.length;
 const qa=[
 ['What is GUID locking?','Every paid mod is locked to your Kart Racing Pro GUID, so the file you get only works on your account. Enter your GUID at checkout and you\'ll get a version locked to you.'],
 ['Where do I find my GUID?','Go to Profiles and click the + button next to the long number starting with FF. That number is your GUID.'],
