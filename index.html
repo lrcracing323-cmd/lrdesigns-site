@@ -127,7 +127,7 @@ nav a:hover{color:#fff;background:#221f6b}
   <div class="tiles">
     <a href="#kynetic"><b>KYNETIC KARTS</b><span>Coming soon</span></a>
     <a href="#kart"><b>Kart mods</b><span>9 karts and a chassis swap, all free</span></a>
-    <a href="#track"><b>Track mods</b><span>Kynetic Speedway, dirt and asphalt</span></a>
+    <a href="#track"><b>Track mods</b><span>Kynetic Speedway and Kynetic Barn</span></a>
     <a href="#bodyworks"><b>Bodywork</b><span>Free 2026 Senior Pack and cadet bodywork</span></a>
     <a href="#other"><b>Other mods</b><span>Driver animations, a Christmas helmet and the Tire Smoke &amp; Dust plugin</span></a>
   </div>
@@ -393,7 +393,7 @@ const P='<code>Documents / PiBoSo / Kart Racing Pro</code>';
 const PM='<code>Documents / PiBoSo / Kart Racing Pro / Mods</code>';
 const I_KART=`Install the <b>engines</b> and <b>karts</b> folders into ${PM} and they will auto sort.`;
 const I_PKZ=`Install the <b>mods.pkz</b> into ${P}. If there is already another mods.pkz, rename it to use the new one, then install.`;
-const INS={'LRD Christmas Helmet':'Drag the <b>LRD XMAS.pkz</b> and <b>LRD XMAS_mini.pkz</b> into <code>Documents / PiBoSo / Kart Racing Pro / Mods / driver / helmets</code>.','LRD Simple Driver animations':'Drag <b>driver.pkz</b> into your Kart Racing Pro install directory and replace the old one: <code>C:\\Program Files (x86)\\Steam\\steamapps\\common\\Kart Racing Pro</code>','LRD Chassis Model Swap':`Rename the file to <b>chassis.pkz</b>, then install the chassis.pkz into ${PM}.`,'LRD 2026 Senior Pack':'Drag the <b>bodyworks.pkz</b> into <code>Documents / PiBoSo / Kart Racing Pro / Mods</code>.','LRD Tillotson T4':I_KART,'LRD 206 Cadet':I_KART,'LRD T4 Cadet':I_KART,'LRD 206 Senior':I_KART,'LRD TKT 100':I_KART,'LRD TKT 125':I_KART,'LRD KZ1':I_KART,
+const INS={'LRD KYNETIC BARN Asphalt':'Install the <b>KYN_BARN_ASPHALT.pkz</b> into <code>Documents / PiBoSo / Kart Racing Pro / Mods / tracks</code>.','LRD Christmas Helmet':'Drag the <b>LRD XMAS.pkz</b> and <b>LRD XMAS_mini.pkz</b> into <code>Documents / PiBoSo / Kart Racing Pro / Mods / driver / helmets</code>.','LRD Simple Driver animations':'Drag <b>driver.pkz</b> into your Kart Racing Pro install directory and replace the old one: <code>C:\\Program Files (x86)\\Steam\\steamapps\\common\\Kart Racing Pro</code>','LRD Chassis Model Swap':`Rename the file to <b>chassis.pkz</b>, then install the chassis.pkz into ${PM}.`,'LRD 2026 Senior Pack':'Drag the <b>bodyworks.pkz</b> into <code>Documents / PiBoSo / Kart Racing Pro / Mods</code>.','LRD Tillotson T4':I_KART,'LRD 206 Cadet':I_KART,'LRD T4 Cadet':I_KART,'LRD 206 Senior':I_KART,'LRD TKT 100':I_KART,'LRD TKT 125':I_KART,'LRD KZ1':I_KART,
 'LRD Formula KFX':I_PKZ,'LRD Outlaw':I_PKZ,
 'LRD Mini Bodyworks':`Install the <b>bodyworks</b> folder into ${PM} and it will auto sort. Get paints in the <a href="https://discord.gg/uKtUN7AWyN" target="_blank" rel="noopener">Discord</a>.`,
 'LRD KYNETIC SPEEDWAY Asphalt':'Install the <b>KYN_SPEEDWAY_ASPHALT.pkz</b> into <code>Documents / PiBoSo / Kart Racing Pro / Mods / tracks</code>.',
@@ -410,7 +410,8 @@ const mods=[
 {c:'other',a:'kart',t:'LRD Christmas Helmet',k:'Helmet',p:'',$:'Free',u:'https://discord.gg/uKtUN7AWyN',btn:'Join the Discord to download',imgs:pics['LRD Christmas Helmet']},
 {c:'other',a:'smoke',t:'Tire Smoke & Dust',k:'In-game plugin',p:'Smoke on asphalt and concrete, dust on grass, dirt and gravel. Visible on every kart in multiplayer, with an in-game settings panel. To install, read the README.',$:'$10',u:'#pay-smoke',imgs:['img/smoke-1.jpg','img/smoke-2.jpg','img/smoke-3.jpg']},
 {c:'track',a:'dirt',t:'LRD KYNETIC SPEEDWAY Dirt',k:'Track',p:'',$:'Free',u:M+'k34oitx5qdfms7e/KYN_SPEEDWAY_DIRT.pkz/file',imgs:['img/kyn-dirt-1.jpg']},
-{c:'track',a:'oval',t:'LRD KYNETIC SPEEDWAY Asphalt',k:'Track',p:'',$:'Free',u:M+'zaq4lidwelfl6yp/KYN_SPEEDWAY_ASPHALT.pkz/file',imgs:['img/kyn-asph-1.jpg']}
+{c:'track',a:'oval',t:'LRD KYNETIC SPEEDWAY Asphalt',k:'Track',p:'',$:'Free',u:M+'zaq4lidwelfl6yp/KYN_SPEEDWAY_ASPHALT.pkz/file',imgs:['img/kyn-asph-1.jpg']},
+{c:'track',a:'oval',t:'LRD KYNETIC BARN Asphalt',k:'Track',p:'',$:'Free',u:M+'ijo0q714stfihac/KYN_BARN_ASPHALT.pkz/file',imgs:['img/kyn-barn-1.jpg']}
 ];
 const ph=m=>m.imgs?`<div class="ph"><div class="sl">${m.imgs.map((x,i)=>{const o=typeof x==='string'?{s:x}:x;return `<figure><img src="${o.s}" alt="${m.t} photo ${i+1}" loading="lazy">${o.c?`<figcaption>${o.c}</figcaption>`:''}</figure>`}).join('')}</div>${m.imgs.length>1?`<button class="pv" type="button" aria-label="Previous photo">&#8249;</button><button class="nx" type="button" aria-label="Next photo">&#8250;</button><span class="ct">1 / ${m.imgs.length}</span>`:''}</div>`:art[m.a];
 const card=m=>`<article class="card">${ph(m)}<div class="b"><span class="k">${m.k}</span><h3>${m.t.replace('&','&amp;')}</h3>${m.p?`<p>${m.p}</p>`:''}${INS[m.t]?`<details class="ins"><summary>How to install</summary><p>${INS[m.t]}</p></details>`:''}<div class="f"><span class="price">${m.$}</span><a class="btn y" href="${m.u||'#contact'}"${m.u&&m.u.startsWith('http')?' target="_blank" rel="noopener"':''}>${m.btn||(m.$==='Free'?'Download':'Buy now')}</a></div></div></article>`;
